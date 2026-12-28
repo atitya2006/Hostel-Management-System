@@ -1,0 +1,983 @@
+/* ============================================================================
+   SISTec Hostel Portal
+   dashboard.css — App Shell, Sidebar, Topbar, KPI Cards, Charts & Modules
+   ============================================================================ */
+
+.hms-app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.hms-sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--bg-sidebar);
+  color: var(--text-sidebar);
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 1040;
+  display: flex;
+  flex-direction: column;
+  transition: width var(--transition), transform var(--transition);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.hms-sidebar-header {
+  height: var(--topbar-height);
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  flex-shrink: 0;
+}
+.hms-logo-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+.hms-logo-text {
+  line-height: 1.15;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.hms-logo-title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 15.5px;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+.hms-logo-sub {
+  font-size: 10.5px;
+  color: rgba(148, 163, 184, 0.85);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.hms-sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 0.75rem;
+}
+.hms-sidebar-nav::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.hms-nav-section {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-sidebar-heading);
+  padding: 0.85rem 0.75rem 0.4rem;
+  white-space: nowrap;
+}
+.hms-nav-section:first-child {
+  padding-top: 0.2rem;
+}
+
+.hms-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.62rem 0.8rem;
+  border-radius: 10px;
+  color: var(--text-sidebar);
+  font-size: 13.5px;
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+  transition: background-color var(--transition), color var(--transition);
+  white-space: nowrap;
+  position: relative;
+}
+.hms-nav-link i {
+  font-size: 17px;
+  width: 22px;
+  text-align: center;
+  flex-shrink: 0;
+  opacity: 0.88;
+}
+.hms-nav-link:hover {
+  background-color: var(--bg-sidebar-hover);
+  color: #fff;
+}
+.hms-nav-link.active {
+  background-color: var(--bg-sidebar-active);
+  color: var(--text-sidebar-active);
+  font-weight: 600;
+}
+.hms-nav-link.active::before {
+  content: '';
+  position: absolute;
+  left: -0.75rem;
+  top: 20%;
+  bottom: 20%;
+  width: 3.5px;
+  border-radius: 0 4px 4px 0;
+  background-color: #60a5fa;
+}
+.hms-nav-badge {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 0.12rem 0.48rem;
+  border-radius: 999px;
+  background-color: #3b82f6;
+  color: #fff;
+}
+
+.hms-sidebar-footer {
+  padding: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  flex-shrink: 0;
+}
+.hms-user-mini {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+.hms-user-mini-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hms-user-mini-role {
+  font-size: 11px;
+  color: #93c5fd;
+  text-transform: capitalize;
+}
+
+/* Collapsed Sidebar (Desktop) */
+body.sidebar-collapsed .hms-sidebar {
+  width: var(--sidebar-collapsed);
+}
+body.sidebar-collapsed .hms-main {
+  margin-left: var(--sidebar-collapsed);
+}
+body.sidebar-collapsed .hms-logo-text,
+body.sidebar-collapsed .hms-nav-text,
+body.sidebar-collapsed .hms-nav-badge,
+body.sidebar-collapsed .hms-nav-section,
+body.sidebar-collapsed .hms-user-mini-info {
+  display: none;
+}
+body.sidebar-collapsed .hms-nav-link {
+  justify-content: center;
+  padding: 0.68rem;
+}
+body.sidebar-collapsed .hms-user-mini {
+  justify-content: center;
+}
+
+/* Backdrop for mobile sidebar */
+.hms-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 14, 26, 0.55);
+  z-index: 1035;
+  display: none;
+  backdrop-filter: blur(2px);
+}
+body.sidebar-open .hms-sidebar-backdrop {
+  display: block;
+}
+
+/* Main Area */
+.hms-main {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left var(--transition);
+}
+
+/* Topbar */
+.hms-topbar {
+  height: var(--topbar-height);
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+.hms-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+.hms-topbar-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hms-breadcrumb {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.hms-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.hms-role-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background-color: var(--hms-blue-soft);
+  color: var(--hms-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.hms-notif-btn {
+  position: relative;
+}
+.hms-notif-dot {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 17px;
+  height: 17px;
+  border-radius: 999px;
+  background-color: var(--hms-danger);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border: 2px solid var(--bg-surface);
+}
+.notif-dropdown-menu {
+  width: 340px;
+  max-width: 92vw;
+  padding: 0;
+  overflow: hidden;
+}
+.notif-item {
+  display: flex;
+  gap: 0.7rem;
+  padding: 0.78rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color var(--transition);
+  cursor: pointer;
+}
+.notif-item:hover {
+  background-color: var(--bg-subtle);
+}
+.notif-item.unread {
+  background-color: var(--hms-blue-soft);
+}
+.notif-item:last-child {
+  border-bottom: none;
+}
+.notif-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 15px;
+}
+
+/* Content Area */
+.hms-content {
+  padding: 1.5rem;
+  flex: 1;
+}
+
+/* Page Header Banner (Optional compact intro) */
+.hms-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.35rem;
+}
+.hms-page-title {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0;
+}
+.hms-page-desc {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin: 0.25rem 0 0;
+}
+
+/* Welcome Hero Strip */
+.hms-welcome-banner {
+  background: linear-gradient(125deg, #0b1f3a 0%, #14355e 65%, #1d4ed8 100%);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 1.4rem 1.6rem;
+  margin-bottom: 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.hms-welcome-banner::after {
+  content: '';
+  position: absolute;
+  right: -60px;
+  top: -80px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.28), transparent 70%);
+  pointer-events: none;
+}
+.hms-welcome-banner h2 {
+  color: #fff;
+  font-size: 20px;
+  margin: 0 0 0.25rem;
+}
+.hms-welcome-banner p {
+  color: rgba(226, 232, 240, 0.86);
+  margin: 0;
+  font-size: 13.5px;
+}
+
+/* KPI Stat Cards */
+.hms-kpi-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+.hms-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--hms-blue-tint);
+}
+.hms-kpi-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.hms-kpi-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+.hms-kpi-value {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.hms-kpi-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.hms-kpi-foot {
+  margin-top: 0.85rem;
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Icon Color Helpers */
+.tone-blue { background-color: var(--hms-blue-soft); color: var(--hms-blue); }
+.tone-green { background-color: var(--hms-success-soft); color: var(--hms-success); }
+.tone-amber { background-color: var(--hms-warning-soft); color: var(--hms-warning); }
+.tone-red { background-color: var(--hms-danger-soft); color: var(--hms-danger); }
+.tone-info { background-color: var(--hms-info-soft); color: var(--hms-info); }
+.tone-purple { background-color: var(--hms-purple-soft); color: var(--hms-purple); }
+
+/* Quick Action Tiles */
+.hms-quick-action {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 13px;
+  transition: all var(--transition);
+  cursor: pointer;
+  text-decoration: none;
+}
+.hms-quick-action:hover {
+  border-color: var(--hms-blue);
+  background-color: var(--hms-blue-soft);
+  color: var(--hms-blue);
+  transform: translateY(-1px);
+}
+.hms-quick-action i {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+/* Charts */
+.hms-chart-box {
+  position: relative;
+  width: 100%;
+  height: 270px;
+}
+.hms-chart-box-sm {
+  height: 225px;
+}
+.hms-chart-box canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.hms-chart-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background-color: #0b1f3a;
+  color: #fff;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: translate(-50%, -115%);
+  transition: opacity 0.12s ease;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+/* Activity Timeline */
+.hms-timeline {
+  display: flex;
+  flex-direction: column;
+}
+.hms-timeline-item {
+  display: flex;
+  gap: 0.85rem;
+  padding: 0.78rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+.hms-timeline-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.hms-timeline-item:first-child {
+  padding-top: 0;
+}
+.hms-timeline-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+.hms-timeline-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.hms-timeline-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Room Cards */
+.room-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+.room-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--hms-blue-tint);
+}
+.bed-slots {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.bed-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 0.28rem 0.58rem;
+  border-radius: 7px;
+  border: 1px solid var(--border-color);
+}
+.bed-slot.occupied {
+  background-color: var(--hms-blue-soft);
+  color: var(--hms-blue);
+  border-color: var(--hms-blue-tint);
+}
+.bed-slot.free {
+  background-color: var(--hms-success-soft);
+  color: var(--hms-success);
+  border-color: rgba(5, 150, 105, 0.25);
+}
+
+/* Mess Meal Cards */
+.meal-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  height: 100%;
+  border-top: 4px solid var(--hms-blue);
+}
+.meal-card.breakfast { border-top-color: #f59e0b; }
+.meal-card.lunch { border-top-color: #059669; }
+.meal-card.dinner { border-top-color: #2563eb; }
+.meal-item-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  margin: 0.2rem 0.25rem 0.2rem 0;
+}
+
+/* Attendance Toggle Buttons */
+.att-toggle-group {
+  display: inline-flex;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+.att-btn {
+  border: none;
+  background-color: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0.32rem 0.65rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.att-btn + .att-btn {
+  border-left: 1px solid var(--border-color);
+}
+.att-btn.active-p { background-color: var(--hms-success); color: #fff; }
+.att-btn.active-a { background-color: var(--hms-danger); color: #fff; }
+.att-btn.active-l { background-color: var(--hms-warning); color: #fff; }
+
+/* Receipt Design */
+.receipt-sheet {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+}
+.receipt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid var(--hms-navy);
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+}
+.receipt-stamp {
+  display: inline-block;
+  border: 2.5px solid var(--hms-success);
+  color: var(--hms-success);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  padding: 0.25rem 0.7rem;
+  border-radius: 6px;
+  transform: rotate(-6deg);
+}
+
+/* Notice Card */
+.notice-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--hms-blue);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  transition: box-shadow var(--transition);
+}
+.notice-card:hover {
+  box-shadow: var(--shadow-sm);
+}
+.notice-card.pinned {
+  border-left-color: var(--hms-warning);
+}
+.notice-card.urgent {
+  border-left-color: var(--hms-danger);
+}
+
+/* Tabs */
+.hms-tabs {
+  display: flex;
+  gap: 0.35rem;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 1.25rem;
+  overflow-x: auto;
+}
+.hms-tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 0.7rem 1rem;
+  border-bottom: 2.5px solid transparent;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: color var(--transition), border-color var(--transition);
+}
+.hms-tab-btn:hover {
+  color: var(--text-primary);
+}
+.hms-tab-btn.active {
+  color: var(--hms-blue);
+  border-bottom-color: var(--hms-blue);
+}
+
+/* Photo Preview in Student Form */
+.photo-preview-box {
+  width: 96px;
+  height: 96px;
+  border-radius: 14px;
+  border: 2px dashed var(--border-strong);
+  background-color: var(--bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.photo-preview-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Progress Bars */
+.hms-progress {
+  height: 8px;
+  background-color: var(--bg-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.hms-progress-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--hms-blue), var(--hms-blue-light));
+  transition: width 0.4s ease;
+}
+.hms-progress-bar.success { background: linear-gradient(90deg, #059669, #34d399); }
+.hms-progress-bar.warning { background: linear-gradient(90deg, #d97706, #fbbf24); }
+.hms-progress-bar.danger { background: linear-gradient(90deg, #dc2626, #f87171); }
+
+/* Footer */
+.hms-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border-color);
+  font-size: 12.5px;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ============================================================================
+   ADVANCED FEATURES: Global Search, Digital ID Card, Calendar, Sorting, Paging
+   ============================================================================ */
+
+/* Topbar Global Search Trigger */
+.hms-search-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all var(--transition);
+  min-width: 195px;
+}
+.hms-search-trigger:hover {
+  border-color: var(--hms-blue-light);
+  color: var(--text-primary);
+}
+.hms-kbd {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 0.1rem 0.4rem;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-muted);
+}
+.global-search-result {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: background-color var(--transition);
+}
+.global-search-result:hover {
+  background-color: var(--hms-blue-soft);
+  color: var(--hms-blue);
+}
+
+/* Digital Student ID Card */
+.id-card-frame {
+  max-width: 440px;
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  background-color: var(--bg-surface);
+}
+.id-card-banner {
+  background: linear-gradient(135deg, #071529 0%, #0b1f3a 55%, #1d4ed8 100%);
+  color: #fff;
+  padding: 1.25rem 1.4rem;
+  position: relative;
+  overflow: hidden;
+}
+.id-card-banner::after {
+  content: '';
+  position: absolute;
+  right: -35px;
+  top: -35px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.35), transparent 70%);
+}
+.id-card-body {
+  padding: 1.35rem 1.4rem;
+}
+.id-qr-box {
+  background: #fff;
+  padding: 0.6rem;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.id-card-strip {
+  background: linear-gradient(90deg, #0b1f3a, #2563eb);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.55rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Interactive Calendar Grid */
+.hms-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+.hms-cal-head {
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0.45rem 0;
+}
+.hms-cal-day {
+  min-height: 82px;
+  padding: 0.45rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  cursor: pointer;
+  transition: all var(--transition);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.hms-cal-day:hover {
+  border-color: var(--hms-blue);
+  background-color: var(--hms-blue-soft);
+}
+.hms-cal-day.empty {
+  background-color: transparent;
+  border-color: transparent;
+  cursor: default;
+}
+.hms-cal-day.today {
+  border: 2px solid var(--hms-blue);
+  background-color: var(--hms-blue-soft);
+}
+.hms-cal-day.holiday {
+  background-color: var(--hms-warning-soft);
+  border-color: rgba(217, 119, 6, 0.35);
+}
+.hms-cal-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.hms-cal-chip {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Sortable Table Headers */
+.hms-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+.hms-table th.sortable:hover {
+  color: var(--hms-blue);
+}
+
+/* Pagination Bar */
+.hms-pagination-bar {
+  padding: 0.85rem 1.25rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 991.98px) {
+  .hms-search-trigger {
+    min-width: auto;
+    padding: 0.42rem 0.6rem;
+  }
+  .hms-search-trigger .search-label,
+  .hms-search-trigger .hms-kbd {
+    display: none;
+  }
+}
+@media (max-width: 767.98px) {
+  .hms-cal-day {
+    min-height: 54px;
+    padding: 0.25rem;
+  }
+  .hms-cal-chip {
+    display: none;
+  }
+  .hms-cal-day.has-event::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--hms-blue);
+    margin-top: auto;
+  }
+}
+
+/* SISTec crest in the sidebar */
+.hms-logo-img {
+  flex: none;
+  line-height: 0;
+}
+.hms-logo-img img {
+  height: 40px;
+  width: auto;
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
+}

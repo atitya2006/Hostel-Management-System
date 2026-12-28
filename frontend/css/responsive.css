@@ -1,0 +1,96 @@
+/* ============================================================================
+   SISTec Hostel Portal
+   responsive.css — Breakpoints for Desktop, Tablet & Mobile
+   ============================================================================ */
+
+@media (max-width: 1199.98px) {
+  .hms-content {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 991.98px) {
+  /* Sidebar becomes slide-in drawer */
+  .hms-sidebar {
+    transform: translateX(-100%);
+    width: var(--sidebar-width) !important;
+  }
+  body.sidebar-open .hms-sidebar {
+    transform: translateX(0);
+    box-shadow: var(--shadow-lg);
+  }
+  body.sidebar-collapsed .hms-main,
+  .hms-main {
+    margin-left: 0;
+  }
+  body.sidebar-collapsed .hms-logo-text,
+  body.sidebar-collapsed .hms-nav-text,
+  body.sidebar-collapsed .hms-nav-badge,
+  body.sidebar-collapsed .hms-nav-section,
+  body.sidebar-collapsed .hms-user-mini-info {
+    display: initial;
+  }
+  body.sidebar-collapsed .hms-nav-link {
+    justify-content: flex-start;
+    padding: 0.62rem 0.8rem;
+  }
+  .hms-topbar {
+    padding: 0 1rem;
+  }
+  .hms-role-pill {
+    display: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hms-content {
+    padding: 1rem;
+  }
+  .hms-page-title {
+    font-size: 19px;
+  }
+  .hms-kpi-value {
+    font-size: 22px;
+  }
+  .hms-search-box {
+    max-width: 100%;
+    min-width: 100%;
+  }
+  .hms-welcome-banner {
+    padding: 1.15rem 1.2rem;
+  }
+  .hms-welcome-banner h2 {
+    font-size: 17.5px;
+  }
+  .hms-chart-box {
+    height: 230px;
+  }
+  .receipt-header {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .hms-toast-container {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+  }
+  .hms-toast {
+    min-width: auto;
+    max-width: 100%;
+  }
+  .hms-footer {
+    padding: 0.9rem 1rem;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .hms-topbar-title {
+    font-size: 15px;
+  }
+  .hms-breadcrumb {
+    display: none;
+  }
+  .btn-text-mobile-hide {
+    display: none;
+  }
+}

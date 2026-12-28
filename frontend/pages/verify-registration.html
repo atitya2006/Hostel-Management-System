@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Registration — SISTec Hostel</title>
+  <meta name="description" content="Set a new password for the SISTec Hostel portal.">
+  <meta name="theme-color" content="#030d33">
+  <link rel="icon" href="../assets/icons/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Lora:ital,wght@1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <script>if (localStorage.getItem('sistec_login_theme') === 'light') document.documentElement.classList.add('auth-light');</script>
+</head>
+<body class="auth-page">
+  <svg class="auth-ribbon is-top" viewBox="0 0 300 260" aria-hidden="true"><path class="r-blue" d="M0 0H300C170 20 60 90 0 260Z"/><path class="r-gold" d="M0 0H215C115 22 38 88 0 205Z"/></svg>
+  <svg class="auth-ribbon is-bottom" viewBox="0 0 300 260" aria-hidden="true"><path class="r-gold" d="M300 260H0C130 240 240 170 300 0Z"/><path class="r-blue" d="M300 260H50C165 238 255 178 300 40Z"/></svg>
+  <div class="auth-tools">
+    <a href="login.html"><i class="bi bi-arrow-left"></i> Back to Login</a>
+    <button type="button" class="theme-switch" id="themeSwitch" role="switch" aria-checked="true" aria-label="Dark theme"><i class="bi bi-brightness-high-fill"></i><i class="bi bi-moon-fill"></i></button>
+  </div>
+  <div class="auth-layout">
+    <aside class="auth-side">
+      <a class="auth-brand" href="login.html" title="Login"><img src="../assets/images/sistec-logo.webp" alt="SISTec" width="414" height="571"><span><strong>SISTec <em>HMS</em></strong><small>Hostel Management System</small></span></a>
+      <div class="auth-hero">
+        <p class="auth-welcome">Welcome to</p>
+        <p class="auth-title">SISTec <em>HMS</em></p>
+        <p class="auth-tagline">Hostel Management System</p>
+        <p class="auth-motto"><span>Manage</span><span>Monitor</span><span>Stay Better</span></p>
+      </div>
+      <div class="auth-building" role="img" aria-label="SISTec hostel building"></div>
+      <ul class="auth-features">
+        <li><i class="bi bi-house-door-fill"></i>Smart<br>Hostel Management</li>
+        <li><i class="bi bi-shield-fill-check"></i>Secure<br>Access</li>
+        <li><i class="bi bi-graph-up-arrow"></i>Better<br>Experience</li>
+        <li><i class="bi bi-headset"></i>24/7<br>Support</li>
+      </ul>
+    </aside>
+    <main class="auth-main">
+      <div class="auth-box">
+        <h1><i class="bi bi-person-check-fill"></i> Verify student</h1>
+        <p class="auth-sub">Checking the link…</p>
+        <form id="verifyForm" novalidate hidden>
+          <dl class="verify-list" id="verifyDetails"></dl>
+          <div class="form-alert" role="alert" hidden></div>
+          <button class="btn btn-brand w-100" type="submit"><i class="bi bi-shield-check"></i> Verify registration</button>
+          <p class="auth-switch">Not a student you know? Do not verify. Reject it in the <a href="admin-dashboard.html">Admin Dashboard</a>.</p>
+        </form>
+        <div class="done" id="verifyDone" hidden tabindex="-1"><i class="bi bi-check-circle-fill"></i><h2>Registration verified</h2><p id="verifyText"></p><a class="btn btn-brand" href="admin-dashboard.html">Open Admin Dashboard</a></div>
+        <div class="done is-error" id="verifyInvalid" hidden tabindex="-1"><i class="bi bi-exclamation-circle-fill"></i><h2>This link cannot be used</h2><p id="verifyReason"></p><a class="btn btn-brand" href="admin-dashboard.html">Open Admin Dashboard</a></div>
+      </div>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/auth-pages.js"></script>
+  <script>AuthPages.verifyRegistration();</script>
+</body>
+</html>
