@@ -10,3 +10,5 @@ python-dotenv==1.2.4
 Pillow==13.0.0
 waitress==3.0.2
 pytest==9.2.0
+gunicorn==21.2.0
+Flask-Cors==4.2.0
